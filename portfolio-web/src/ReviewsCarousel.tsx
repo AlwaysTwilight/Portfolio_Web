@@ -37,7 +37,6 @@ function ReviewCardView({ review }: { review: Review }) {
   const role = [review.position, review.company].filter(Boolean).join(' · ')
   return (
     <article className="rv-card">
-      <div className="rv-quote-mark" aria-hidden>“</div>
       <Stars rating={review.rating} />
       <p className="rv-text">{review.review_text}</p>
       <div className="rv-person">

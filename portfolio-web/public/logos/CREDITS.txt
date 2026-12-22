@@ -1,0 +1,9 @@
+Technology logos, used only to identify the tools they name.
+All trademarks belong to their owners.
+
+Files collected from:
+- devicon (MIT), https://devicon.dev
+- LobeHub icons (MIT), https://github.com/lobehub/lobe-icons
+- Simple Icons (CC0), https://simpleicons.org
+- xgboost.png: DMLC project site repository
+- chroma.png, bullmq.png: the projects' GitHub organisation avatars

@@ -9,6 +9,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "dependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "gsap": "^3.15.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

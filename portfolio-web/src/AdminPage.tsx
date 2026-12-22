@@ -1,3 +1,4 @@
+import './styles.css'
 import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 /* ──────────────────────────────────────────────
@@ -1755,7 +1756,7 @@ function ReviewsSection({
     <>
       <SectionHead
         title="Reviews"
-        sub="Reviews are hidden until you approve them. Approving publishes to the portfolio + 3D room instantly."
+        sub="Reviews are hidden until you approve them. Approving publishes to the portfolio instantly."
       />
       <div className="rv-admin-tabs">
         {(['pending', 'approved', 'rejected', 'all'] as const).map(f => (
@@ -1820,7 +1821,7 @@ function GuestbookSection({
     <>
       <SectionHead
         title="Guest Book"
-        sub={`Notes left in the 3D room. Hidden until approved.${pending ? ` · ${pending} pending` : ''}`}
+        sub={`Notes left in the guest book on the portfolio. Hidden until approved.${pending ? ` · ${pending} pending` : ''}`}
       />
       <div className="doc-list">
         {notes.map(n => (

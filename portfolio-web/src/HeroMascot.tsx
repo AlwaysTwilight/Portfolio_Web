@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { prefersReducedMotion, useTabHidden } from './Terminal3D/theme'
+import { prefersReducedMotion, useTabHidden } from './motion'
 
 // ── HeroMascot ───────────────────────────────────────────────────────────────
 // The robot mascot lives IN the hero section (filling the empty space to the

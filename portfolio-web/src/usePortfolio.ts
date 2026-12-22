@@ -9,6 +9,7 @@ export type ExperienceItem = {
   role?: string
   dateRange?: string
   summary?: string
+  blurb?: string
   items: string[]
   highlights: string[]
 }
@@ -19,6 +20,7 @@ export type ProjectCard = {
   id: string
   title: string
   summary: string
+  blurb?: string
   techStack: string[]
   sourcePath?: string
   isVisible?: boolean

@@ -56,6 +56,18 @@
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
+
+  /* Spacing/radius scale — shared with Terminal3D/theme.ts's `S` export so the
+     3D room's inline styles and this file's classes stop drifting apart. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 /* ═══════════════════════════
@@ -997,7 +1009,12 @@ select.field-input { cursor: pointer; }
 ═══════════════════════════════════════════════════════ */
 
 /* App shell */
-.app { position: relative; min-height: 100vh; background: var(--bg); }
+.app { position: relative; min-height: 100vh; min-height: 100dvh; background: var(--bg); }
+
+/* 3D room root — 100dvh accounts for mobile browser chrome (address bar
+   show/hide) that plain vh doesn't; the 100vh line is the fallback for
+   browsers that don't support dvh (it's simply overridden when they do). */
+.terminal3d-root { width: 100vw; height: 100vh; height: 100dvh; }
 .app > main { position: relative; z-index: 1; padding-top: 60px; }
 
 /* ── Ambient background ── */
@@ -1119,7 +1136,8 @@ select.field-input { cursor: pointer; }
 .app .hero::before { display: none; } /* disable old pseudo-element glows */
 .hero-inner {
   width: min(1120px, calc(100vw - 3rem)); margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 400px; gap: 5rem; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(2rem, 4vw, 5rem); align-items: center;
 }
 .hero-content { display: flex; flex-direction: column; gap: 1.25rem; }
 .hero-eyebrow-row { display: flex; align-items: center; gap: .75rem; }
@@ -1327,7 +1345,14 @@ select.field-input { cursor: pointer; }
   font-size: .82rem; font-family: 'DM Mono', monospace; color: var(--a);
   background: var(--a-lt); border-left: 2px solid var(--a);
   padding: .42rem .78rem; border-radius: 0 7px 7px 0; letter-spacing: .01em; line-height: 1.5;
+  margin-bottom: .45rem;
 }
+.tl-more-btn {
+  align-self: flex-start; background: none; border: none; cursor: pointer;
+  font-size: .78rem; font-family: 'DM Mono', monospace; color: var(--muted);
+  padding: .2rem 0; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 3px;
+}
+.tl-more-btn:hover { color: var(--a); }
 
 /* ── Skills grid ── */
 .skills-grid {
@@ -1585,8 +1610,9 @@ select.field-input { cursor: pointer; }
 
 /* ── Responsive for new layout ── */
 @media (max-width: 1020px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-stats-col { display: none; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-stats-col { width: 100%; }
+  .stats-card { max-width: 420px; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .project-card--featured { grid-column: span 2; }
 }
@@ -2090,3 +2116,50 @@ select.field-input { cursor: pointer; }
   font-size: .82rem; color: var(--ink-2);
 }
 .ins-row strong { color: var(--a); }
+
+/* ── 3D avatar (AvatarMe) ─────────────────────────────────────────────── */
+.avatar-me { isolation: isolate; }
+.avatar-me::before {
+  content: ''; position: absolute; inset: 9% 3% 4%; z-index: -1; border-radius: 28px;
+  background: radial-gradient(60% 55% at 45% 42%, rgba(34,211,238,.10), transparent 70%);
+}
+:root:not([data-theme="dark"]) .avatar-me::before {
+  background: radial-gradient(70% 60% at 45% 40%, #12303a 0%, #0b1a20 55%, #081217 100%);
+  box-shadow: 0 24px 60px -20px rgba(8,18,23,.55), inset 0 0 0 1px rgba(34,211,238,.18);
+}
+.avatar-bubble {
+  position: absolute; top: .2rem; left: 50%; transform: translateX(-50%); z-index: 2;
+  width: max-content; max-width: 300px; text-align: left;
+  padding: .55rem .8rem .6rem; border-radius: 12px;
+  background: rgba(8, 20, 26, .82); color: #e6fbff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(34,211,238,.42);
+  box-shadow: 0 10px 30px rgba(0,0,0,.28), 0 0 26px rgba(34,211,238,.14);
+  font: 500 .74rem/1.5 ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  animation: avatar-bubble-in .25s ease;
+}
+.avatar-bubble-tag {
+  display: flex; align-items: center; gap: .38rem; margin-bottom: .18rem;
+  font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: #22d3ee;
+}
+.avatar-bubble-tag i { width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: avatar-pulse 1.2s ease-in-out infinite; }
+.avatar-caret { color: #22d3ee; margin-left: 1px; animation: avatar-blink .8s steps(1) infinite; }
+.avatar-hint {
+  position: absolute; bottom: .35rem; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 500 .62rem ui-monospace, 'JetBrains Mono', Menlo, monospace; letter-spacing: .05em;
+  color: var(--ink-2); opacity: .6; pointer-events: none;
+}
+:root:not([data-theme="dark"]) .avatar-hint { color: #8fb7c2; }
+.avatar-loading {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
+  font: 500 .68rem ui-monospace, 'JetBrains Mono', Menlo, monospace; letter-spacing: .08em; color: #22d3ee; pointer-events: none;
+}
+.avatar-loading span { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(34,211,238,.18); border-top-color: #22d3ee; animation: avatar-spin .9s linear infinite; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes avatar-bubble-in { from { opacity: 0; transform: translateX(-50%) translateY(6px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes avatar-pulse { 50% { opacity: .35; } }
+@keyframes avatar-blink { 50% { opacity: 0; } }
+@keyframes avatar-spin { to { transform: rotate(360deg); } }
+/* Pixel mascot: the backing card frames the whole pixel scene */
+.pixel-mascot::before { inset: -10px -10px 16px; border-radius: 18px; }
+.pixel-mascot canvas { position: relative; }

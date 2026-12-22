@@ -1,7 +1,6 @@
 ﻿import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
-import './styles.css'
 
 // Fire-and-forget: wake the backend (Render free tier spins down when idle)
 // as early as possible so it's warm by the time the user opens the chatbot.

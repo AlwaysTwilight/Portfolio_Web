@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { API_BASE } from './usePortfolio'
 import { submitReview } from './reviews'
+import '@fontsource-variable/anek-latin/wdth.css'
+import './site/site.css'
+import { useSiteTheme } from './site/theme'
 
 // Public "leave a review" page (route: /review). Reviews are hidden until Raj
 // approves them, so we say so up front. Skills to endorse are pulled live from
@@ -10,6 +13,7 @@ import { submitReview } from './reviews'
 type SkillGroup = { category: string; items: string[] }
 
 export default function ReviewPage() {
+  useSiteTheme()
   const [params] = useSearchParams()
   const [skills, setSkills] = useState<string[]>([])
 
@@ -40,9 +44,9 @@ export default function ReviewPage() {
       try {
         const res = await fetch(`${API_BASE}/portfolio`)
         if (!res.ok) return
-        const data = (await res.json()) as { skills?: SkillGroup[] }
+        const data = (await res.json()) as { profile?: { skills?: SkillGroup[] } }
         if (!alive) return
-        const flat = (data.skills ?? []).flatMap(g => g.items).filter(Boolean)
+        const flat = (data.profile?.skills ?? []).flatMap(g => g.items).filter(Boolean)
         // De-dup, keep order, cap the list so it isn't overwhelming.
         setSkills(Array.from(new Set(flat)).slice(0, 24))
       } catch {
@@ -94,40 +98,24 @@ export default function ReviewPage() {
   }
 
   return (
-    <div className="app" data-theme="dark">
-      <div className="ambient" aria-hidden>
-        <div className="amb-blob amb-blob--1" />
-        <div className="amb-blob amb-blob--2" />
-        <div className="grid-overlay" />
-      </div>
-
-      <header className="nav" role="banner">
-        <div className="nav-inner">
-          <Link className="nav-logo" to="/">
-            <span className="logo-bracket">&lt;</span>
-            <span className="logo-name">RS</span>
-            <span className="logo-bracket">/&gt;</span>
-          </Link>
-          <nav className="nav-links">
-            <Link className="nav-pill" to="/">← back to portfolio</Link>
-          </nav>
-        </div>
+    <div className="site">
+      <header className="nav nav--solid">
+        <Link className="nav-home" to="/">Raj Sahoo</Link>
+        <Link className="nav-back" to="/">Back to portfolio</Link>
       </header>
 
       <main className="rvp-main">
         {status === 'sent' ? (
           <section className="rvp-card rvp-success">
-            <div className="rvp-success-icon" aria-hidden>✓</div>
             <h1 className="rvp-title">Thank you!</h1>
             <p className="rvp-sub">
               Your review has been sent to Raj for a quick check. Once approved, it'll appear on the
-              portfolio and in the 3D room. Really appreciate you taking the time.
+              portfolio. Really appreciate you taking the time.
             </p>
-            <Link className="btn-primary" to="/">Back to portfolio</Link>
+            <Link className="key" to="/">Back to portfolio</Link>
           </section>
         ) : (
           <section className="rvp-card">
-            <span className="rvp-eyebrow">Leave a review</span>
             <h1 className="rvp-title">Worked with Raj? Share a few words.</h1>
             <p className="rvp-sub">
               Reviews are checked before they go live — nothing appears publicly until Raj approves it.
@@ -207,7 +195,7 @@ export default function ReviewPage() {
 
               {/* Honeypot — visually hidden, ignored by humans. */}
               <input
-                className="rvp-honeypot"
+                className="honeypot"
                 tabIndex={-1}
                 autoComplete="off"
                 value={website}
@@ -217,7 +205,7 @@ export default function ReviewPage() {
 
               {error && <p className="rvp-error">{error}</p>}
 
-              <button className="btn-primary rvp-submit" type="submit" disabled={status === 'sending'}>
+              <button className="key" type="submit" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Submit review'}
               </button>
             </form>

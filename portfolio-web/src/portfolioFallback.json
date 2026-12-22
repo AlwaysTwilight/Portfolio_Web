@@ -4,7 +4,7 @@
     "location": "Mumbai, India",
     "headline": "AI/ML Software Developer — agentic AI, RAG, and production LLM systems",
     "eyebrow": "Agentic AI · LangGraph · RAG · Production LLM Systems",
-    "about": "I build production AI systems: autonomous LLM agents, multi-agent orchestration, retrieval-augmented generation, and real-time automation. At ConstructMind.ai I build a LangGraph agent that reads construction documents and generates full P6 schedules, plus CoCo, a multi-agent assistant for editing them in natural language. Previously at myOnsite Healthcare I shipped a HIPAA-aligned RAG chatbot, a real-time voice AI agent, a call-sentiment analytics pipeline, a CRM MCP server, and a computer-vision proctoring system — all in production.",
+    "about": "I build production AI systems — autonomous agents, RAG, and multi-agent orchestration. Currently at ConstructMind.ai turning construction documents into ready-to-import schedules; previously shipped a suite of production AI tools for a nationwide healthcare company.",
     "openToWork": true,
     "currentLocation": "Mumbai, India",
     "desiredLocations": [
@@ -17,18 +17,21 @@
         "company": "ConstructMind.ai",
         "role": "AI/ML Software Developer",
         "dateRange": "May 2026 – Present",
-        "summary": "Building the AI core of a platform that turns construction documents into P6-importable schedules — a LangGraph agent that autonomously plans WBS, activities, and sequencing, plus CoCo, a multi-agent assistant for editing schedules in plain English.",
+        "summary": "Building the AI core of a platform that turns construction documents into P6-importable schedules — a LangGraph agent that autonomously plans WBS, activities, and sequencing, plus a multi-agent assistant for editing schedules in plain English.",
+        "blurb": "Building an AI agent that turns construction documents into ready-to-import schedules.",
         "items": [
           "Autonomous schedule-generation agent",
-          "CoCo multi-agent intent routing",
+          "Multi-agent intent routing",
           "Agent guardrails & sandboxing",
           "pgvector semantic retrieval",
           "Deterministic CPM / DCMA engines"
         ],
         "highlights": [
-          "Built a LangGraph document-reading agent that autonomously generates full construction schedules, and CoCo, a multi-agent system that classifies intent and routes between greeting, read-only Q&A, and schedule-editing agents.",
-          "Hardened the agent for production with guardrails (iteration/token budgets, repetition & drift detection, context-window preflight), a sandboxed shell (command denylist, scrubbed env, path-traversal guards), and Anthropic strict-mode structured tool calling.",
-          "Parsed and chunked project documents into pgvector embeddings and ran cosine-similarity semantic search to shortlist evidence before LLM verification; paired deterministic engines (critical-path, WBS coding, DCMA validation) with the LLM only where judgment was needed."
+          "LangGraph agent that reads construction documents and autonomously generates a full schedule.",
+          "Multi-agent system that classifies intent and routes between Q&A and schedule-editing agents.",
+          "Production guardrails — token/iteration budgets, drift detection, a sandboxed shell — with Anthropic strict-mode tool calling.",
+          "pgvector semantic search to shortlist evidence before LLM verification.",
+          "Deterministic critical-path/WBS/DCMA engines paired with the LLM so the math stays reproducible."
         ]
       },
       {
@@ -36,17 +39,21 @@
         "role": "AI/ML Software Developer",
         "dateRange": "Dec 2024 – May 2026",
         "summary": "Shipped a portfolio of production AI systems for a nationwide healthcare company — spanning conversational AI, real-time voice, call analytics, natural-language database access, and computer vision — and mentored a team of interns building them.",
+        "blurb": "Shipped production AI systems — chatbot, voice agent, analytics, CRM access, computer vision.",
         "items": [
-          "Carevio production RAG chatbot",
+          "Production RAG chatbot",
           "Real-time Voice AI agent",
           "Call-sentiment analytics pipeline",
           "CRM MCP server",
           "AI proctoring (computer vision)"
         ],
         "highlights": [
-          "Built Carevio, a HIPAA-aligned LangGraph chatbot backed by ChromaDB (RAG), Redis, and MongoDB with a semantic cache and smart gpt-4o-mini/o3-mini routing that cut response latency to 1–3s; Dockerized and deployed on AWS EC2.",
-          "Built a real-time telephony Voice AI agent (GPT-4o Realtime API + Whisper + ElevenLabs, orchestrated with LangGraph) for appointment scheduling and human-agent escalation, and an automated Whisper+GPT-4 pipeline turning S3 call recordings into per-agent sentiment dashboards.",
-          "Deployed a multi-tenant CRM MCP server letting AI assistants query a CRM in plain English (SELECT-only, bcrypt-auth), a YOLOv8n + MediaPipe AI proctoring service, and a ChromaDB+KNN lead-qualification pipeline; mentored and oversaw 10 interns."
+          "LangGraph + ChromaDB RAG chatbot with a semantic cache and smart gpt-4o-mini/o3-mini routing — 1–3s responses, Dockerized on AWS EC2.",
+          "Real-time voice AI agent using GPT-4o Realtime API, Whisper, and ElevenLabs for appointment scheduling and live agent escalation.",
+          "Whisper + GPT-4 pipeline turning S3 call recordings into per-agent sentiment dashboards.",
+          "CRM MCP server letting AI assistants query customer data in plain English (SELECT-only, bcrypt-auth).",
+          "YOLOv8n + MediaPipe computer-vision proctoring service.",
+          "Mentored a team of 10 interns building these systems."
         ]
       }
     ],
@@ -139,6 +146,7 @@
     {
       "id": "0c54feeb-bf96-47e4-90a7-49a5c6004dee",
       "title": "ConstructMind — Schedule Generation Agent",
+      "blurb": "Reads construction documents and drafts a full P6-ready schedule autonomously.",
       "summary": "An autonomous LangGraph agent that reads construction-project documents and generates a P6-importable (XER) schedule end-to-end — planning the WBS, activities, sequencing, calendars, and resources. Pairs a tool-using Claude agent with deterministic critical-path and DCMA validation engines, guardrails, and a sandboxed shell.",
       "techStack": [
         "LangGraph",
@@ -167,7 +175,8 @@
     },
     {
       "id": "95575a97-a6b6-4e0d-bb4a-9d2f6878858b",
-      "title": "ConstructMind — CoCo Multi-Agent Assistant",
+      "title": "ConstructMind — Multi-Agent Schedule Assistant",
+      "blurb": "Lets planners edit schedules in plain English, safely.",
       "summary": "A multi-agent LangGraph assistant that lets planners talk to their construction schedule in plain English. A classifier routes each message between a greeting agent, a read-only Q&A agent, and a schedule-editing agent — with a hard read/write boundary and strict-mode structured tool calling for safe edits.",
       "techStack": [
         "LangGraph",
@@ -193,7 +202,8 @@
     },
     {
       "id": "bffadc8f-349b-465b-9e54-d56e8715b63a",
-      "title": "Carevio AI Chatbot Platform",
+      "title": "Healthcare AI Chatbot Platform",
+      "blurb": "HIPAA-aligned support chatbot with 1–3s RAG-grounded responses.",
       "summary": "A HIPAA-aligned production customer-service chatbot for a nationwide healthcare company: a FastAPI + LangGraph backend with ChromaDB RAG, Redis, and MongoDB, a semantic cache, smart gpt-4o-mini/o3-mini routing (1–3s responses), real-time agent escalation, and an admin dashboard. Dockerized on AWS EC2.",
       "techStack": [
         "FastAPI",
@@ -221,6 +231,7 @@
     {
       "id": "388e068c-b718-4004-864f-0d3a6b98ad1f",
       "title": "Call Center Sentiment Analysis System",
+      "blurb": "Turns call recordings into per-agent sentiment dashboards automatically.",
       "summary": "An automated pipeline that ingests call recordings from S3, transcribes them with Whisper, runs sentiment analysis and summarization with GPT-4, stores structured results, and surfaces per-agent performance dashboards and daily AI-generated reports.",
       "techStack": [
         "OpenAI Whisper",
@@ -245,6 +256,7 @@
     {
       "id": "4dfade4e-36c8-4e14-a4e6-0fa0f7a83e18",
       "title": "CRM MCP Server",
+      "blurb": "Lets AI assistants query a production CRM in plain English, safely.",
       "summary": "A multi-tenant Model Context Protocol server that lets AI assistants query a production CRM in plain English. SELECT-only enforcement, bcrypt-authenticated access, connection pooling — safe natural-language database access.",
       "techStack": [
         "Python",
@@ -269,6 +281,7 @@
     {
       "id": "48dd1ced-1815-4863-aedf-bb5dd189072a",
       "title": "Plant Disease Classification System",
+      "blurb": "CNN classifies 38 plant diseases across 14 species at 96.6% accuracy.",
       "summary": "A custom 3-block CNN trained from scratch on 87,000+ leaf images across 38 disease categories (14 plant species), reaching 96.57% validation accuracy with a memory-efficient TensorFlow/Keras data pipeline and a real-time inference API.",
       "techStack": [
         "TensorFlow",
